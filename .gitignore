@@ -1,0 +1,13 @@
+cat << 'EOF' > .gitignore
+# Python Environments
+**/.venv/
+**/venv/
+**/env/
+**/__pycache__/
+
+# AI Model Weights
+*.pt
+*.bin
+*.safetensors
+*.onnx
+EOF
