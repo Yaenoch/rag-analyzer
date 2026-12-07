@@ -10,7 +10,9 @@ class EmbedRequest(BaseModel):
     text: str | list[str]
 
 @app.post("/embed")
-async def generate_embedding(request: EmbedRequest):
+def generate_embedding(request: EmbedRequest):
+    if not request.text:
+        raise HTTPException(status_code=400, detail="Input text cannot be empty")
     try:
         if isinstance(request.text, str):
             vector = engine.embed_single(request.text)
