@@ -7,7 +7,7 @@ load_dotenv()
 
 @dataclass(frozen=True)
 class Settings:
-    embedding_service_url: str = os.getenv("EMBEDDING_SERVICE_URL", "http://127.0.0.1:8001").rstrip("/")
+    embedding_service_url: str = os.getenv("EMBEDDING_SERVICE_URL", "http://10.10.10.1:8001").rstrip("/")
     llm_service_url: str = os.getenv("LLM_SERVICE_URL", "http://192.168.10.12:11434").rstrip("/")
     qdrant_url: str = os.getenv("QDRANT_URL", "http://127.0.0.1:6333").rstrip("/")
     qdrant_collection: str = os.getenv("QDRANT_COLLECTION", "rag_docs")
